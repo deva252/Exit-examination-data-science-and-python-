@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Employment Status Lab{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">A machine-learning classroom project</p>
+    <h1>Exploring employment-status prediction</h1>
+    <p class="hero-copy">
+        This project demonstrates how a saved machine-learning model classifies a
+        record as <strong>Employed</strong> or <strong>Unemployed</strong> from a
+        small set of workforce-related attributes.
+    </p>
+    <a class="button" href="{{ url_for('prediction') }}">Try the experimental demo</a>
+</section>
+
+<section class="content-section">
+    <h2>The question behind the project</h2>
+    <p>
+        The project explores whether age group, education, industry, location,
+        AI-risk category, and years of experience can help distinguish the two
+        labels in the supplied dataset. Its objective is to make the modeling
+        workflow understandable - not to assess any real person.
+    </p>
+    <p>
+        The saved model includes its original preprocessing pipeline. The
+        prediction form sends only the six input columns the pipeline expects.
+        Monthly salary is intentionally excluded.
+    </p>
+</section>
+
+<section class="card-grid" aria-label="Explore the project">
+    <article class="card">
+        <h2>Prediction demo</h2>
+        <p>Submit optional, non-identifying example attributes and inspect the model output.</p>
+        <a href="{{ url_for('prediction') }}">Open prediction form</a>
+    </article>
+    <article class="card">
+        <h2>Workforce insights</h2>
+        <p>Review the saved notebook's reported test results and their limitations.</p>
+        <a href="{{ url_for('insights') }}">View verified findings</a>
+    </article>
+    <article class="card">
+        <h2>About the project</h2>
+        <p>See what is known about the dataset, models, privacy, and potential bias.</p>
+        <a href="{{ url_for('about') }}">Read about the project</a>
+    </article>
+</section>
+
+<section class="callout warning">
+    <h2>Important limitation</h2>
+    <p>
+        The saved Extra Trees model achieved only <strong>46.6% balanced accuracy</strong>
+        on the notebook's held-out test set. It may have little predictive value.
+        This is not a validated or calibrated assessment tool.
+    </p>
+</section>
+{% endblock %}
