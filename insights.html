@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Workforce insights | Employment Status Lab{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Reported analysis</p>
+    <h1>Workforce insights</h1>
+    <p>
+        The figures below are copied from the supplied notebook's saved outputs.
+        They are not a fresh evaluation of the model.
+    </p>
+</section>
+
+<section class="content-section">
+    <h2>Saved Extra Trees model</h2>
+    <p>
+        The notebook reports a test accuracy of <strong>46.7%</strong> and test
+        balanced accuracy of <strong>46.6%</strong>. Its five-fold cross-validation
+        balanced accuracy was <strong>53.1% +/- 3.4 percentage points</strong>.
+        These results are weak and indicate that the model may have little
+        predictive value.
+    </p>
+
+    <figure class="chart-panel">
+        <figcaption id="balanced-accuracy-caption">
+            Reported balanced accuracy on the notebook test set (higher is not
+            necessarily meaningful when the model performs weakly).
+        </figcaption>
+        <div class="metric-chart" aria-labelledby="balanced-accuracy-caption">
+            <div class="metric-row">
+                <span>Extra Trees (saved model)</span>
+                <progress max="1" value="0.466" aria-label="Extra Trees test balanced accuracy: 46.6 percent">46.6%</progress>
+                <strong>46.6%</strong>
+            </div>
+            <div class="metric-row">
+                <span>XGBoost</span>
+                <progress max="1" value="0.495" aria-label="XGBoost test balanced accuracy: 49.5 percent">49.5%</progress>
+                <strong>49.5%</strong>
+            </div>
+            <div class="metric-row">
+                <span>Random Forest</span>
+                <progress max="1" value="0.512" aria-label="Random Forest test balanced accuracy: 51.2 percent">51.2%</progress>
+                <strong>51.2%</strong>
+            </div>
+        </div>
+    </figure>
+
+    <div class="table-wrap">
+        <table>
+            <caption>Model results reported in the notebook</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">CV balanced accuracy</th>
+                    <th scope="col">Test accuracy</th>
+                    <th scope="col">Test balanced accuracy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Extra Trees (saved)</th>
+                    <td>0.531 +/- 0.034</td>
+                    <td>0.467</td>
+                    <td>0.466</td>
+                </tr>
+                <tr>
+                    <th scope="row">XGBoost</th>
+                    <td>0.516 +/- 0.048</td>
+                    <td>0.496</td>
+                    <td>0.495</td>
+                </tr>
+                <tr>
+                    <th scope="row">Random Forest</th>
+                    <td>0.516 +/- 0.024</td>
+                    <td>0.513</td>
+                    <td>0.512</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="source-note">
+        Source: model comparison output in <code>exit_exam_.ipynb</code>. The notebook
+        also reports a 347-record held-out test set. Metrics are reported as saved;
+        they have not been independently reproduced here.
+    </p>
+</section>
+
+<section class="content-section">
+    <h2>Data quality noted in the analysis</h2>
+    <ul class="findings-list">
+        <li>The CSV contains 2,000 rows and 9 columns; 268 rows have no employment-status label.</li>
+        <li>The notebook retained 1,732 labeled rows, using 1,385 for training and 347 for testing.</li>
+        <li>In the training features, Years of Experience was missing for 716 of 1,385 records.</li>
+        <li>The notebook's reported held-out results are close to chance-level performance for two classes; no decision use is justified.</li>
+    </ul>
+</section>
+
+<section class="callout warning">
+    <h2>Interpret results cautiously</h2>
+    <p>
+        These are notebook-reported metrics, not proof of fairness, calibration,
+        generalization, or real-world usefulness. The app's scores are not validated
+        probabilities. Weak performance means the model may not provide meaningful
+        predictions.
+    </p>
+</section>
+{% endblock %}
