@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction demo | Employment Status Lab{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Experimental model demo</p>
+    <h1>Employment-status prediction</h1>
+    <p>
+        Use fictional or non-identifying example inputs. Fields may be left blank;
+        the saved pipeline imputes missing values.
+    </p>
+</section>
+
+{% if model_error %}
+<div class="callout error" role="alert">
+    <h2>Prediction model unavailable</h2>
+    <p>{{ model_error }}</p>
+</div>
+{% endif %}
+
+{% if form_error %}
+<div class="callout error" role="alert">
+    <h2>We could not complete this prediction</h2>
+    <p>{{ form_error }}</p>
+</div>
+{% endif %}
+
+{% if result %}
+<section class="result-card" aria-live="polite">
+    <p class="eyebrow">Model output</p>
+    <h2>Predicted class: <span>{{ result.predicted_class }}</span></h2>
+    {% if result.scores %}
+    <div class="score-box">
+        <h3>Uncalibrated model scores</h3>
+        <p>These are raw model outputs, not calibrated probabilities or reliable confidence estimates.</p>
+        <ul>
+            {% for score in result.scores %}
+            <li><strong>{{ score.label }}:</strong> {{ "%.4f"|format(score.value) }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    <p class="result-warning">
+        This result is experimental and must not be used to make decisions about a person.
+    </p>
+</section>
+{% endif %}
+
+<section class="form-panel">
+    <form method="post" action="{{ url_for('prediction') }}">
+        <div class="form-grid">
+            {% for field in fields %}
+            <div class="form-field">
+                <label for="field-{{ loop.index }}">{{ field.name }}</label>
+                {% if field.type == "select" %}
+                <select id="field-{{ loop.index }}" name="{{ field.name }}" aria-describedby="help-{{ loop.index }}{% if field_errors.get(field.name) %} error-{{ loop.index }}{% endif %}">
+                    <option value="">Not provided</option>
+                    {% for value, label in field.options %}
+                    <option value="{{ value }}" {% if form_values.get(field.name) == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                {% else %}
+                <input
+                    id="field-{{ loop.index }}"
+                    name="{{ field.name }}"
+                    type="number"
+                    min="{{ field.min }}"
+                    max="{{ field.max }}"
+                    step="{{ field.step }}"
+                    value="{{ form_values.get(field.name, '') }}"
+                    aria-describedby="help-{{ loop.index }}{% if field_errors.get(field.name) %} error-{{ loop.index }}{% endif %}">
+                {% endif %}
+                <p class="field-help" id="help-{{ loop.index }}">{{ field.help }} Blank values are imputed by the model.</p>
+                {% if field_errors.get(field.name) %}
+                <p class="field-error" id="error-{{ loop.index }}" role="alert">{{ field_errors.get(field.name) }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="callout">
+            <h2>Why there is no salary field</h2>
+            <p>
+                The saved model does not accept Monthly Salary. Salary may be unavailable
+                for unemployed people and could introduce target leakage or selection
+                bias, so it is not sent to the model.
+            </p>
+        </div>
+
+        <button class="button" type="submit" {% if model_error %}disabled{% endif %}>Get experimental prediction</button>
+    </form>
+</section>
+{% endblock %}
