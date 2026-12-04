@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}About | Employment Status Lab{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Project notes</p>
+    <h1>About this demonstration</h1>
+    <p>A small educational interface around the supplied employment-status model.</p>
+</section>
+
+<section class="content-section">
+    <h2>Dataset and objective</h2>
+    <p>
+        The inspected source file, <code>Employment_India_Dataset.csv</code>
+        (not bundled with this web app), has 2,000 rows and 9 columns: Status,
+        Age Group, Education, Industry, Location,
+        AI Risk, Years of Experience, Monthly Salary (INR), and Date Recorded.
+        The notebook drops rows without a recognized Status before training and
+        reports 1,732 labeled rows.
+    </p>
+    <p>
+        The project objective is to demonstrate classification of the dataset's
+        Employed and Unemployed labels. The saved model is a scikit-learn Pipeline
+        with a ColumnTransformer, imputers, one-hot encoding, and an Extra Trees
+        classifier. The notebook also documents Logistic Regression, XGBoost, and
+        Random Forest experiments.
+    </p>
+</section>
+
+<section class="content-section">
+    <h2>Limitations and responsible use</h2>
+    <ul class="findings-list">
+        <li>The saved model's reported test balanced accuracy is 0.466, so its predictive value may be very low.</li>
+        <li>The dataset's source, collection method, representativeness, and label quality are not documented in the available files.</li>
+        <li>Missing values and inconsistent category spellings appear in the data; preprocessing does not establish that the data are unbiased.</li>
+        <li>Age group, location, education, and AI-risk categories can encode or correlate with sensitive circumstances. Fairness has not been audited.</li>
+        <li>Monthly salary is present in the dataset but not required by the saved model. It is omitted because it may be unavailable for unemployed people and may introduce leakage or selection bias.</li>
+        <li>This local app does not intentionally write submitted form values to files, logs, or a database. Do not enter names, contact details, or other identifying information.</li>
+    </ul>
+</section>
+
+<section class="callout warning">
+    <h2>Educational use only</h2>
+    <p>
+        Predictions are experimental. Do not use this application or its output for
+        hiring, employment, financial, or any other decision about a person.
+    </p>
+</section>
+{% endblock %}
